@@ -558,7 +558,9 @@ class ProjectManager:
         target = self._ensure_unique_path(sources_dir / f"{source_path.stem}.md")
         # UTF-8 first; a GB18030 / Shift-JIS note used to become U+FFFD silently.
         raw = source_path.read_bytes()
-        dammit = UnicodeDammit(raw, user_encodings=["utf-8"])
+        # Match the text dispatcher before heuristic detection. UnicodeDammit
+        # honors an explicit BOM ahead of user_encodings.
+        dammit = UnicodeDammit(raw, user_encodings=["utf-8", "gb18030"])
         content = dammit.unicode_markup
         if content is None:
             content = raw.decode("utf-8", errors="replace")

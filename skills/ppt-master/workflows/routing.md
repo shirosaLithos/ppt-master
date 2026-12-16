@@ -36,12 +36,23 @@ Route selection authority for PPT Master. Select exactly one top-level route, th
 
 ## 3. Generate PPTX Profiles and Stages
 
+### Personal profile selection
+
+Resolve the artifact route first. Preserve existing project types on revision. Local edits,
+native template filling and page ordering stay on Edit Native. Reusable templates stay on
+Create Template. Image reconstruction remains Quick. For other **new Generate** requests:
+
+1. Explicit preview, candidate selection, staged approval, durable design specs or a request to discuss the plan selects Default. An explicit one-pass or urgent request selects Quick. Resolve conflicts in favor of required interactive features.
+2. Otherwise `mode: guided` selects Default. Both `auto` and `quick` select Quick for ordinary creation. For an existing deck redesign or fidelity-preserving Beautify, auto keeps Default planning and quick opts into Quick.
+3. A selected Quick profile counts as explicit Quick intent throughout the selected workflow. For a thesis or research talk use the academic checklist even in Quick. Missing sources required by the user must be requested before generation.
+
+
 | Request condition | Generate-route behavior |
 |---|---|
 | Raster files represent page frames to reconstruct into a layered editable PPTX | Activate the Codex-supported [`image-to-pptx`](./profiles/image-to-pptx.md); normalize the frame roster and activate `quick-generate` directly |
 | Existing PPTX must preserve wording, page count, and order 1:1 | Activate [`beautify-pptx`](./profiles/beautify-pptx.md); Quick when that profile's explicit trigger also matches, otherwise `generate-pptx` |
 | Effective delivery purpose is recorded, self-running, or video-directed | Inside the selected runtime, load [`video-design`](../references/video-design.md) before whole-solution/page planning; a design reference, not a profile — notes, animation, audio, and native MP4 stay with their stages |
-| Explicit quick/fast, skip-strategy, or direct SVG-to-PPTX intent without an active fidelity profile | Load [`quick-generate`](./profiles/quick-generate.md) directly without `generate-pptx.md`: prepare sources/resources as needed, decide without interaction, apply at most one exact workspace root per kind supplied for this run (otherwise free design), omit Strategist/Confirm UI/spec/lock, hand-author SVG, run the lockless final checker, export |
+| Auto-selected Quick, explicit quick/fast, skip-strategy, or direct SVG-to-PPTX intent without an active fidelity profile | Load [`quick-generate`](./profiles/quick-generate.md) directly without `generate-pptx.md`: prepare sources/resources as needed, decide without interaction, apply at most one exact workspace root per kind supplied for this run (otherwise free design), omit Strategist/Confirm UI/spec/lock, hand-author SVG, run the lockless final checker, export |
 | Topic only, or sources leave planning-critical factual gaps | Run [`topic-research`](./stages/topic-research.md) inside the selected profile's source preparation — immediately for topic-only input, after conversion and reading for source-backed input; research only the identified gaps |
 | Existing PPTX redesigned (split, merged, re-outlined) | Treat the PPTX as source content through the selected Generate authority's intake; Default unless explicit Quick intent |
 | Existing PPTX pages dropped, reordered, or repeated without redesign | Not Generate: Edit Native PPTX, whose `page_plan.json` owns selection, order, and repetition |

@@ -256,7 +256,18 @@ def remove_narration(slide_xml: str) -> tuple[str, set[str]]:
 
 
 def probe_audio_duration(audio_path: Path) -> float | None:
-    """Return duration in seconds using ffprobe when available."""
+    """Read PCM WAV locally, falling back to ffprobe for other codecs."""
+    if Path(audio_path).suffix.lower() == ".wav":
+        import wave
+        try:
+            with wave.open(str(audio_path), "rb") as stream:
+                frames, rate = stream.getnframes(), stream.getframerate()
+                if frames > 0 and rate > 0:
+                    stream.setpos(frames - 1)
+                    if len(stream.readframes(1)) == stream.getsampwidth() * stream.getnchannels():
+                        return frames / rate
+        except (EOFError, OSError, ValueError, wave.Error):
+            pass
     try:
         result = subprocess.run(
             [

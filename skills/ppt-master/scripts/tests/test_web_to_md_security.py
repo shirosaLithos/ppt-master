@@ -16,6 +16,7 @@ import ssl
 import sys
 import tempfile
 import unittest
+from collections import namedtuple
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
@@ -355,6 +356,8 @@ class TransportBindingTests(unittest.TestCase):
             self.assertTrue(responses[0].raw.closed)
 
     def test_requests_public_connections_keep_host_and_tls_verification(self) -> None:
+        # urllib3 uses named attributes or pair unpacking depending on version.
+        TLSResult = namedtuple('TLSResult', 'socket is_verified')
         for scheme in ('http', 'https'):
             sock = _http_socket()
             with self.subTest(scheme=scheme), patch.object(web_to_md, 'curl_requests', None), \
@@ -363,7 +366,7 @@ class TransportBindingTests(unittest.TestCase):
                     patch.dict(web_to_md.os.environ, HTTP_PROXY='http://127.0.0.1:9',
                                HTTPS_PROXY='http://127.0.0.1:9', ALL_PROXY='http://127.0.0.1:9'), \
                     patch('urllib3.connection._ssl_wrap_socket_and_match_hostname',
-                          return_value=SimpleNamespace(socket=sock, is_verified=True)) as tls:
+                          return_value=TLSResult(socket=sock, is_verified=True)) as tls:
                 response = web_to_md._http_get(f'{scheme}://public.example/')
                 self.assertEqual(response.content, b'public')
                 sock.connect.assert_called_once_with(('8.8.8.8', 443 if scheme == 'https' else 80))

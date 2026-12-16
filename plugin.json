@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ppt-master",
+  "version": "7.0.0",
+  "description": "Create, redesign, reconstruct, and enhance editable PowerPoint presentations using the PPT Master workflow.",
+  "author": {
+    "name": "shirosaLithos",
+    "url": "https://github.com/shirosaLithos"
+  },
+  "homepage": "https://github.com/shirosaLithos/ppt-master",
+  "repository": "https://github.com/shirosaLithos/ppt-master",
+  "license": "MIT",
+  "keywords": [
+    "PowerPoint",
+    "presentation",
+    "slides",
+    "pptx"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PPT Master 7.0",
+        "shortDescription": "Create and improve editable PowerPoint decks",
+        "longDescription": "PPT Master workflows for creating, reconstructing, templating, and editing PowerPoint presentations.",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Use PPT Master to create an editable PowerPoint from my source material."
+        ]
+      }
+    }
+  }
+}

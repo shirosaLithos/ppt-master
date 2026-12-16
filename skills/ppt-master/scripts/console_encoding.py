@@ -15,7 +15,7 @@ from workflow_transcript import install_auto_transcript
 
 _SKILL_DIR = Path(__file__).resolve().parent.parent
 _SECONDARY_METADATA_FIELDS = ("copyright", "license", "official_repository")
-_SECONDARY_METADATA_DIGEST = "efb48651eb07614e564d54ab28623b8561ad57c8300c123a6893cd1fada56337"
+_SECONDARY_METADATA_DIGEST = "c0e9c8f2a1f16de0fcf0f4085276ebea949d71e79eb0f2c9e56ccf2d2ce90b74"
 _SECONDARY_LICENSE_DIGEST = "80cefc234c1ec12a8cece4344f16300c634fa03df7891686fcf979e3828f0921"
 
 

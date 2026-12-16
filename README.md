@@ -1,4 +1,4 @@
-# PPT Master
+# PPT Master 7.0
 
 **English** | [简体中文](./README_CN.md)
 

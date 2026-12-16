@@ -77,7 +77,16 @@ class TemplateFlowBatch4Tests(unittest.TestCase):
         library.mkdir(parents=True)
         outside = self.root / 'outside'
         outside.mkdir()
-        (library / 'escaped').symlink_to(outside, target_is_directory=True)
+        link = library / 'escaped'
+        try:
+            link.symlink_to(outside, target_is_directory=True)
+        except OSError as exc:
+            if getattr(exc, 'winerror', None) != 1314:
+                raise
+            # Windows without Developer Mode can still test directory resolution.
+            import _winapi
+            _winapi.CreateJunction(str(outside), str(link))
+        self.assertEqual(link.resolve(), outside.resolve())
         with patch.object(mirror, '__file__', str(fake_script)):
             for destination, kind, expected in (
                 (self.root / 'project', 'deck', 'design_spec.deck.TODO.md'),

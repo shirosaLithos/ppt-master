@@ -9,13 +9,10 @@ description: >
   courseware — including adding narration or animation to one — requests a
   presentation-authored narrated/self-running video, or mentions ppt-master.
 metadata:
-  version: "6.7.3"
+  version: "7.0.0"
   copyright: "Copyright (c) 2025-2026 Hugo He"
   license: "MIT"
-  official_repository: "https://github.com/hugohe3/ppt-master"
-  sponsors:
-    - "SPONSORS.md"
-    - "SPONSORS_CN.md"
+  official_repository: "https://github.com/shirosaLithos/ppt-master"
 ---
 
 # PPT Master Skill
@@ -29,34 +26,19 @@ directory containing this file as `SKILL_DIR`. Per tool call, expand
 `${SKILL_DIR}` and replace any `skills/ppt-master/` prefix with it. Never `cd`,
 use CWD, or assume a repo checkout. If unavailable, ask; never search or guess.
 
-1. Read this file.
+1. Read this file. On Windows use the dedicated interpreter
+   `~/.codex/ppt-master-venv/Scripts/python.exe` when present (expand the
+   home directory first). Substitute it for python3 in all commands.
 2. Run `python3 "${SKILL_DIR}/scripts/attribution_guard.py"`. Any non-zero result
    stops the Skill immediately; do not inspect, repair, or bypass the integrity
    gate. On Windows, a `python3` that never starts (the WindowsApps stub exits
    9009 with no output) is not a guard result: rerun with `python` first.
-3. Read [`workflows/routing.md`](workflows/routing.md) through the concrete
+3. Run `python3 "${SKILL_DIR}/scripts/master7.py"` once for the effective defaults. Read [`workflows/routing.md`](workflows/routing.md) through the concrete
    absolute path `${SKILL_DIR}/workflows/routing.md`.
 4. Select exactly one top-level route and its active profile from the routing
    authority.
 5. Read only the resulting runtime authority and its explicitly triggered
    supporting documents.
-
-| Selected route / profile | Runtime authority |
-|---|---|
-| Generate PPTX — Image to PPTX | [`workflows/profiles/image-to-pptx.md`](workflows/profiles/image-to-pptx.md); Codex-supported, always Quick |
-| Generate PPTX — Beautify | [`workflows/profiles/beautify-pptx.md`](workflows/profiles/beautify-pptx.md); explicit Quick intent selects Quick, otherwise Default |
-| Generate PPTX — ordinary Default | [`workflows/generate-pptx.md`](workflows/generate-pptx.md) |
-| Generate PPTX — ordinary explicit Quick | [`workflows/profiles/quick-generate.md`](workflows/profiles/quick-generate.md) |
-| Create Template | [`workflows/create-template.md`](workflows/create-template.md) |
-| Edit Native PPTX | [`workflows/edit-native-pptx.md`](workflows/edit-native-pptx.md) |
-
-**Hard rule — selected authority only**: Do not load another top-level route's
-procedure after routing. Image to PPTX and Beautify are mutually exclusive;
-Image to PPTX activates Quick, while Beautify selects from explicit Quick
-intent. Never load both runtimes. Supporting documents refine one route; they
-never compete with it.
-
----
 
 ## Authored Expression Range
 
@@ -119,20 +101,14 @@ ends at export. Step numbers stay as written.
 6. **Deterministic routing** — Do not add a route-choice question when [`routing.md`](workflows/routing.md) resolves the request. If a route prerequisite is missing, state it and stop that route.
 7. **Act at the owning layer** — On failure, repair at the shallowest layer that owns the fault: the page for a page-local issue, the Plan artifact for a roster/spec/resource fault, the owning source artifact for a tool failure; then resume from the route's declared pointer. Do not silently downgrade a required artifact.
 
-## Global Communication Rules
+## Personal workflow · 7.0
 
-- Match the user's language and source language unless the user explicitly overrides it.
-- Localize user-facing option labels and explanations. Render each fixed message template (role-switch banner, completion report) in the user's chat language when it differs from the template's. Keep exact enum IDs or field names when needed for precision.
-- Keep `design_spec.md` section headings and field names in the template's original English; content values may use the user's language.
-- Before switching roles, read the corresponding role reference and output:
-
-```markdown
-## [Role Switch: <Role Name>]
-📖 Reading role definition: references/<filename>.md
-📋 Current task: <brief description>
-```
-
----
+- Explicit requests, supplied materials and template constraints take precedence over preferences. Use the user's language, falling back to `language`. Keep machine field names unchanged.
+- Apply the profile selector in routing.md before any stage. Ask only for missing essentials (e.g. the specific file to edit) or explicitly selected guided approvals. Honor all selected workflow gates.
+- Default new decks to `aspect_ratio`, native text/charts when `editable`, and a single restrained fade for `animation: subtle`. For none disable transitions and entrances. For auto follow the profile. Apply speaker_notes on/off to optional notes; auto follows the brief. Never remove existing motion or notes in a targeted edit without permission.
+- Load role references silently. When verbose is false, suppress role banners, internal paths and checklists across all profiles. Give short, natural progress updates and report actual results.
+- For Chinese content and academic work follow [the typography and evidence checklist](references/quality7.md#authoring) before authoring.
+- For every final deck, including revisions and native edits, complete [delivery review](references/quality7.md#delivery) after export and before handoff or video conversion. This extends each route's terminal step.
 
 ## Repository Compatibility
 
@@ -140,4 +116,3 @@ ends at export. Step numbers stay as written.
 - Keep required workflow, reference, script, and template documentation inside this Skill directory.
 - Repository-level documents may point into the package; package runtime files must not depend on repository-level instructions.
 - On Windows, if a documented `python3 ...` command is unavailable, rerun the same command with `python`.
-- Sponsor information is optional reference material. Read the matching [`SPONSORS.md`](SPONSORS.md) or [`SPONSORS_CN.md`](SPONSORS_CN.md) only when the user explicitly requests a model, AI image model, API/provider, or hosted-service recommendation. Never surface sponsor or model recommendations proactively during normal generation, troubleshooting, or quality review.

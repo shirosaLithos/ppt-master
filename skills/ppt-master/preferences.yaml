@@ -1,0 +1,10 @@
+language: zh-CN
+aspect_ratio: "16:9"
+mode: auto
+editable: true
+visual_review: true
+auto_repair: true
+max_repair_rounds: 2
+animation: subtle
+speaker_notes: auto
+verbose: false
