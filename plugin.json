@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ppt-master",
-  "version": "7.1.0",
-  "description": "Create, redesign, reconstruct, and enhance editable PowerPoint presentations using the PPT Master workflow.",
+  "version": "7.2.0",
+  "description": "Create editable PowerPoint decks that match your taste. Set your style, palette and slide density in a short first-use conversation.",
   "author": {
     "name": "shirosaLithos",
     "url": "https://github.com/shirosaLithos"
@@ -19,12 +19,13 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "PPT Master 7.1",
-        "shortDescription": "Create and improve editable PowerPoint decks",
-        "longDescription": "PPT Master workflows for creating, reconstructing, templating, and editing PowerPoint presentations.",
+        "displayName": "PPT Master 7.2",
+        "shortDescription": "Editable PowerPoint decks tailored to your taste",
+        "longDescription": "Create editable PowerPoint decks that match your taste. Set your style, palette and slide density in a short first-use conversation. Keep your visual profile locally and override it for any deck.",
         "category": "Productivity",
         "defaultPrompt": [
-          "Use PPT Master to create an editable PowerPoint from my source material."
+          "Use PPT Master to create an editable PowerPoint from my source material.",
+          "Help me discover and save my PPT Master visual preferences."
         ]
       }
     }

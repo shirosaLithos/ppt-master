@@ -26,7 +26,7 @@ from pathlib import Path
 
 
 _ERROR_MESSAGE = (
-    "PPT Master skill integrity check failed. Please use the complete 7.1 "
+    "PPT Master skill integrity check failed. Please use the complete 7.2 "
     "distribution without removing its attribution files."
 )
 _SKILL_DIR = Path(__file__).resolve().parent.parent
@@ -36,7 +36,7 @@ _EXACT_METADATA_VALUES = {
     "official_repository": '"https://github.com/shirosaLithos/ppt-master"',
 }
 _REQUIRED_METADATA_FIELDS = ("version",)
-_REQUIRED_ATTRIBUTION_FILES = ("LICENSE", "preferences.yaml", "scripts/master7.py", "references/quality7.md", "references/personalization.md", "workflows/routing.md")
+_REQUIRED_ATTRIBUTION_FILES = ("LICENSE", "preferences.yaml", "scripts/master7.py", "references/quality7.md", "references/personalization.md", "references/taste-setup.md", "workflows/routing.md")
 _LICENSE_DIGEST = "80cefc234c1ec12a8cece4344f16300c634fa03df7891686fcf979e3828f0921"
 _REQUIRED_GATE_FILES = (
     "scripts/console_encoding.py",

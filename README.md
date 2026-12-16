@@ -1,14 +1,36 @@
-# PPT Master 7.1
+# PPT Master 7.2
 
 **English** | [简体中文](./README_CN.md)
 
 **Author** · [azusa_Lithos (@shirosaLithos)](https://github.com/shirosaLithos)
 
+## New in 7.2 · Slides that fit your taste
+
+**Choose a look once and start your next deck with it.** PPT Master carries your preferences from the whitespace on the cover to the density of content slides and the accent colors in charts. You can change the look for any project.
+
+### First use
+
+The first time you ask your AI assistant to create a deck after installation, it offers a short conversation. Describe what you like or share a reference slide.
+
+1. **Layout** — Would you rather lead with a bold headline and open space or with charts and evidence?
+2. **Color** — Light or dark backgrounds? Which color should draw attention to key points?
+3. **Density** — One takeaway per slide or several data series side by side?
+
+The assistant turns your answers and permitted preferences into a **visual profile** and describes how a sample slide would look. Adjust the proposal, use it once, or approve saving it locally. Once saved, the profile applies to future decks without another interview.
+
+> **Try it** — “Help me create a PPT Master visual profile. Suggest a style and wait for my approval before saving.”
+
+- **One-off change** — “Try a different style for this deck without changing my defaults.”
+- **Revisit** — “Update my PPT Master visual profile.”
+- **Skip** — “Skip this time” writes nothing. “Don’t ask again” records only the opt-out.
+
+Setup happens in a compatible AI conversation. Direct requests to skip questions, strict template work and unattended jobs bypass setup. Approved visual settings stay in `~/.ppt-master/preferences.json` on your machine. The skill keeps raw answers, reference images and personal details out of the profile. See [first-use instructions](skills/ppt-master/references/taste-setup.md).
+
 ## Purpose
 
 PPT Master turns PDFs, Word documents, and Markdown files into editable PowerPoint presentations (`.pptx`). It can also update an existing deck while keeping its layout, or add transitions, animations, and narration.
 
-## New in 7.1 · Agent memory
+## Agent memory
 
 PPT Master can use presentation preferences available to your AI assistant. Say “use a dark theme this time” or “ignore memory for this deck” to override them.
 

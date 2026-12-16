@@ -42,3 +42,7 @@ even if a file disagrees. For review, pass --render or --no-render for explicit 
 Do not add preference data or provenance to decks, speaker notes or project files.
 If asked, describe effective settings and their sources without quoting memory.
 Do not write back memory or personal files automatically.
+
+Use the final `taste_setup` flag for [first-use setup](taste-setup.md). Agent hints
+do not count as a saved profile. Only the explicit save and dismissal operations
+in that workflow may persist interview choices. Never store the conversation.
