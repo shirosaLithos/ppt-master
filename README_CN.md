@@ -17,6 +17,94 @@ PPT Master 将 PDF、Word 和 Markdown 文档转为可编辑的 PowerPoint 演�
 - **个人偏好** — 在 [preferences.yaml](skills/ppt-master/preferences.yaml) 中设置默认语言、画幅、动画、演讲备注和检查选项。
 - **WAV 旁白** — 可直接读取 PCM WAV 音频时长，无需额外安装 `ffprobe`。
 
+## 在 AI 工具中安装
+
+以下步骤适用于首次安装。已有同名插件或 Skill 时，先确认 AI 加载的是哪一份，避免重复安装。准备好 Git、Python 3.10 或更高版本，以及下表中的任一 AI 工具。
+
+### 1. 下载并安装依赖
+
+```bash
+git clone https://github.com/shirosaLithos/ppt-master.git
+cd ppt-master
+python -m venv .venv
+```
+
+如果系统只有 `python3`，用它创建虚拟环境。在当前终端中激活环境，按系统任选一条命令。
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+
+```bash
+source .venv/bin/activate
+```
+
+安装依赖并检查仓库里的 Skill。校验成功时第一条检查命令没有输出，第二条会打印当前配置。
+
+```bash
+python -m pip install -r requirements.txt
+python skills/ppt-master/scripts/attribution_guard.py
+python skills/ppt-master/scripts/master7.py
+```
+
+### 2. 安装到个人技能目录
+
+将整个 `skills/ppt-master` 文件夹复制到下表所示位置，确保目标目录内直接包含 `SKILL.md`、`preferences.yaml` 和 `scripts/`。`~` 代表用户主目录。
+
+| AI 工具（官方说明） | 安装后的目录 |
+| --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/ppt-master/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/ppt-master/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/ppt-master/` |
+
+在仓库根目录运行以下命令即可安装到 Codex。使用 Claude Code 或 Gemini CLI 时，把命令中的 `.agents` 换成 `.claude` 或 `.gemini`。目标目录已存在时命令会停止，保留原有设置。
+
+```bash
+python -c "from pathlib import Path; import shutil; shutil.copytree('skills/ppt-master', Path.home()/'.agents/skills/ppt-master')"
+```
+
+### 3. 试用
+
+Windows 上若已有 `~/.codex/ppt-master-venv/Scripts/python.exe`，本技能会优先使用它，请确认该环境也已安装依赖。
+
+在已激活虚拟环境的终端启动 AI 工具并新建会话。若使用桌面应用，请告诉 AI 使用仓库中 `.venv` 的 Python 解释器，并提供其绝对路径。把 PDF 放进当前工作目录后，可以这样提问。
+
+> 用 PPT Master 把 report.pdf 做成 6 页中文汇报，保留可编辑文字和图表，最后逐页检查排版。
+
+## 个人偏好
+
+编辑**实际加载的 Skill 目录**中的 `preferences.yaml`。例如，按上面步骤安装的 Codex 使用 `~/.agents/skills/ppt-master/preferences.yaml`。修改仓库里的[默认文件](skills/ppt-master/preferences.yaml)不会自动更新已复制的版本。
+
+```yaml
+language: zh-CN
+aspect_ratio: "16:9"
+mode: auto
+editable: true
+visual_review: true
+auto_repair: true
+max_repair_rounds: 2
+animation: subtle
+speaker_notes: auto
+verbose: false
+```
+
+| 设置 | 可选值与作用 |
+| --- | --- |
+| `language`、`aspect_ratio` | 备用语言如 `zh-CN`、`en`。画幅可选 `16:9` 或 `4:3`。 |
+| `mode` | `auto` 默认直接新建，重设计时先规划。选 `quick` 优先快速制作，选 `guided` 分阶段确认。 |
+| `editable` | `true` 优先使用原生文字和图表，`false` 取消这项偏好。 |
+| `visual_review`、`auto_repair` | 分别用 `true` 或 `false` 控制渲染检查和 AI 修复。 |
+| `max_repair_rounds` | 允许修复后重新导出 0、1 或 2 次。 |
+| `animation` | `subtle` 使用轻微淡入淡出，`none` 关闭动画，`auto` 由工作流决定。 |
+| `speaker_notes` | `auto` 按任务决定，`on` 添加演讲备注，`off` 关闭可选备注。 |
+| `verbose` | `true` 显示详细进度，`false` 仅显示简要进度。 |
+
+例如，答辩前想先确认大纲、关闭动画并生成讲稿，可把对应三项改为 `mode: guided`、`animation: none` 和 `speaker_notes: on`。保留全部十个字段，每项只写一次。保存后在安装目录打开终端，用已激活的环境运行 `python scripts/master7.py` 核对配置。对话中的明确要求优先于默认值。
+
 ## 协议
 
 项目采用 [MIT 许可证](LICENSE)。可选的 PDF 转换工具使用 PyMuPDF（AGPL-3.0）。[第三方图标](skills/ppt-master/templates/icons/THIRD_PARTY_NOTICES.md)遵循各自的许可协议。

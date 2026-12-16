@@ -17,6 +17,94 @@ PPT Master turns PDFs, Word documents, and Markdown files into editable PowerPoi
 - **Personal defaults** — Set the language, aspect ratio, animation, speaker notes, and review options in [preferences.yaml](skills/ppt-master/preferences.yaml).
 - **WAV narration** — Read PCM WAV durations without installing `ffprobe`.
 
+## Install in an AI tool
+
+For a first install, you need Git, Python 3.10 or later, and one of the tools below. If you already use a PPT Master plugin or skill, check which copy your AI loads before installing another one.
+
+### 1. Download and install dependencies
+
+```bash
+git clone https://github.com/shirosaLithos/ppt-master.git
+cd ppt-master
+python -m venv .venv
+```
+
+If your system only has `python3`, use it to create the virtual environment. Activate the environment in the same terminal using the command for your platform.
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+
+```bash
+source .venv/bin/activate
+```
+
+Install the dependencies and check the bundled skill. The integrity check stays silent on success. The last command prints your settings.
+
+```bash
+python -m pip install -r requirements.txt
+python skills/ppt-master/scripts/attribution_guard.py
+python skills/ppt-master/scripts/master7.py
+```
+
+### 2. Install for your user account
+
+Copy the entire `skills/ppt-master` folder to the location below. The destination should directly contain `SKILL.md`, `preferences.yaml`, and `scripts/`. The tilde (`~`) represents your home directory.
+
+| AI tool (official guide) | Installed directory |
+| --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/ppt-master/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/ppt-master/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/ppt-master/` |
+
+From the repository root, run this command for Codex. For Claude Code or Gemini CLI, replace `.agents` with `.claude` or `.gemini`. The command stops if the destination already exists, preserving your settings.
+
+```bash
+python -c "from pathlib import Path; import shutil; shutil.copytree('skills/ppt-master', Path.home()/'.agents/skills/ppt-master')"
+```
+
+### 3. Try it
+
+On Windows, the skill prefers `~/.codex/ppt-master-venv/Scripts/python.exe` if present. Make sure that environment also has the dependencies installed.
+
+Launch the AI tool from the activated terminal and start a new session. For a desktop app, give the AI the absolute path to the Python interpreter in the repository’s `.venv`. Place a PDF in the working directory and try this prompt.
+
+> Use PPT Master to turn report.pdf into a six-slide presentation. Keep text and charts editable and review the layout of every slide.
+
+## Personal preferences
+
+Edit `preferences.yaml` in **the skill directory your AI actually loads**. For Codex installed as above, use `~/.agents/skills/ppt-master/preferences.yaml`. Editing the [repository defaults](skills/ppt-master/preferences.yaml) does not change an installed copy.
+
+```yaml
+language: zh-CN
+aspect_ratio: "16:9"
+mode: auto
+editable: true
+visual_review: true
+auto_repair: true
+max_repair_rounds: 2
+animation: subtle
+speaker_notes: auto
+verbose: false
+```
+
+| Setting | Values and behavior |
+| --- | --- |
+| `language`, `aspect_ratio` | Fallback language such as `zh-CN` or `en`. Choose `16:9` or `4:3` for the slide size. |
+| `mode` | `auto` creates new decks directly and plans redesigns first. Choose `quick` for a single pass or `guided` for staged approvals. |
+| `editable` | `true` favors native text and charts. Set `false` to remove that preference. |
+| `visual_review`, `auto_repair` | Set each to `true` or `false` to control rendering and AI repairs independently. |
+| `max_repair_rounds` | Allow 0, 1, or 2 corrective exports. |
+| `animation` | `subtle` uses a restrained fade, `none` disables motion, and `auto` follows the workflow. |
+| `speaker_notes` | `auto` follows the brief, `on` adds notes, and `off` skips optional notes. |
+| `verbose` | `true` shows detailed progress. Use `false` for brief updates. |
+
+For a thesis defense, try `mode: guided`, `animation: none`, and `speaker_notes: on` to review the plan first and get speaker notes without animation. Keep all ten fields, each exactly once. Save the file and run `python scripts/master7.py` from the installed skill directory with the environment active to verify the settings. Explicit requests override defaults.
+
 ## License
 
 PPT Master uses the [MIT License](LICENSE). The optional PDF converter uses PyMuPDF (AGPL-3.0). [Third-party icons](skills/ppt-master/templates/icons/THIRD_PARTY_NOTICES.md) have their own licenses.
