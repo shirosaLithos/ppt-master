@@ -1,5 +1,7 @@
 # PPT Master
 
+**English** | [简体中文](./README_CN.md)
+
 ## Purpose
 
 PPT Master turns PDFs, Word documents, and Markdown files into editable PowerPoint presentations (`.pptx`). It can also update an existing deck while keeping its layout, or add transitions, animations, and narration.
