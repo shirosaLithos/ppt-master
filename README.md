@@ -1,4 +1,4 @@
-# PPT Master 7.0
+# PPT Master 7.1
 
 **English** | [简体中文](./README_CN.md)
 
@@ -8,7 +8,28 @@
 
 PPT Master turns PDFs, Word documents, and Markdown files into editable PowerPoint presentations (`.pptx`). It can also update an existing deck while keeping its layout, or add transitions, animations, and narration.
 
-## What’s new in 7.0
+## New in 7.1 · Agent memory
+
+PPT Master can use presentation preferences available to your AI assistant. Say “use a dark theme this time” or “ignore memory for this deck” to override them.
+
+The agent selects relevant preferences from authorized context or its native memory feature. A local script merges the settings without searching chat logs or private memory stores. The skill never writes back automatically. The personal file below also works when the assistant has no memory.
+
+### Keep preferences across installations
+
+Create the optional file `~/.ppt-master/preferences.json` in your home directory (`%USERPROFILE%\.ppt-master\preferences.json` on Windows). Keep it outside the repository. Start with an empty object and add only the settings you want to pin.
+
+```json
+{}
+```
+
+- Choose `auto`, `academic`, `minimal`, `business`, or `editorial` for `style`. For `density`, use `auto`, `light`, `balanced`, or `dense`.
+- Set `theme` to `auto`, `light`, or `dark`. Use a six-digit hex value for `accent_color`. Set `filename_language` to `auto`, `en`, or `zh` for new files.
+- You can also specify any installation setting below. Set `"agent_memory": false` to disable memory for this skill while keeping file preferences. Say “use only the installed YAML this time” to skip both layers.
+- **Priority** — Current instructions and template constraints → personal JSON → customized YAML fields → agent hints → factory defaults. Use JSON to pin a value even if it matches the factory default.
+
+Run `python scripts/master7.py --explain` in the installed skill directory to inspect file-based preferences and their sources. The CLI alone cannot see AI memory. Ask the assistant “Which preferences did you use for this deck and where did they come from?” to check an actual run. See the [merge rules](skills/ppt-master/references/personalization.md).
+
+## 7.0 features
 
 - **Automatic creation** — The AI creates new decks without pausing for approval by default. Ask to review the outline or layout first for a guided workflow.
 - **Slide review and repair** — On Windows, PowerPoint renders each slide and flags possible text overlaps, overflow, and awkward Chinese line breaks. The AI reviews the images and can correct and re-export the deck up to twice.

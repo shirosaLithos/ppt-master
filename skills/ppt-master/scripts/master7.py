@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 import re
@@ -97,14 +98,112 @@ def review(deck, render=True):
     return 3 if report["layout"] else 0
 
 
-if __name__ == "__main__":
-    from console_encoding import configure_utf8_stdio
-    configure_utf8_stdio()
+# Stable baseline distinguishes an explicitly customized installation from defaults.
+BASELINE = {
+    "language": "zh-CN", "aspect_ratio": "16:9", "mode": "auto", "editable": True,
+    "visual_review": True, "auto_repair": True, "max_repair_rounds": 2,
+    "animation": "subtle", "speaker_notes": "auto", "verbose": False,
+}
+DESIGN = {
+    "style": ("auto", "academic", "minimal", "business", "editorial"),
+    "density": ("auto", "light", "balanced", "dense"),
+    "theme": ("auto", "light", "dark"),
+    "filename_language": ("auto", "en", "zh"),
+}
+# Agent context can describe a presentation, never change execution controls.
+MEMORY_KEYS = set(DESIGN) | {"language", "aspect_ratio", "editable", "animation",
+                             "speaker_notes", "accent_color"}
+LIMIT = 8192
+
+
+def unique_pairs(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate preference")
+    return obj
+
+
+def parse_profile(raw, *, memory=False):
+    """Accept a small, flat JSON object. Never echo private input in diagnostics."""
+    if len(raw) > LIMIT:
+        raise ValueError("Preference input exceeds 8 KiB")
+    try:
+        values = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_pairs)
+    except (ValueError, RecursionError):
+        raise ValueError("Expected a UTF-8 JSON object with unique keys") from None
+    allowed = MEMORY_KEYS if memory else MEMORY_KEYS | set(BASELINE) | {"agent_memory"}
+    if type(values) is not dict or not set(values) <= allowed:
+        raise ValueError("Unsupported preference field")
+    for key, value in values.items():
+        if key in DESIGN or key in OPTIONS:
+            valid = value in (DESIGN.get(key) or OPTIONS[key])
+        elif key == "language":
+            valid = isinstance(value, str) and re.fullmatch(
+                r"[a-zA-Z]{2,3}(?:-[a-zA-Z]{2,8}){0,2}", value)
+        elif key == "accent_color":
+            valid = isinstance(value, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", value)
+        elif key == "max_repair_rounds":
+            valid = type(value) is int and 0 <= value <= 2
+        else:
+            valid = type(value) is bool
+        if not valid:
+            raise ValueError(f"Invalid preference: {key}")
+    return values
+
+
+def resolve_settings(base, *, profile_path=None, memory_stream=None,
+                     no_memory=False, defaults_only=False):
+    """Local pins > customized YAML > agent hints > factory settings."""
+    local = {}
+    if not defaults_only:
+        path = profile_path or Path.home() / ".ppt-master" / "preferences.json"
+        try:
+            with path.open("rb") as handle:
+                local = parse_profile(handle.read(LIMIT + 1))
+        except FileNotFoundError:
+            pass
+    enabled = not (defaults_only or no_memory) and local.pop("agent_memory", True)
+    hints = {}
+    if enabled and memory_stream is not None:
+        hints = parse_profile(memory_stream.read(LIMIT + 1), memory=True)
+    custom = {k: v for k, v in base.items() if v != BASELINE[k]}
+    settings, sources = {}, {}
+    for label, layer in (("default", BASELINE), ("agent", hints),
+                         ("preferences.yaml", custom), ("personal", local)):
+        settings.update(layer)
+        sources.update(dict.fromkeys(layer, label))
+    return {"settings": settings, "sources": sources, "agent_memory": enabled}
+
+
+def main():
+    from attribution_guard import require_skill_integrity
+    require_skill_integrity()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("deck", type=Path, nargs="?")
     parser.add_argument("--render", action=argparse.BooleanOptionalAction, default=None)
+    parser.add_argument("--explain", action="store_true", help="Show effective settings and sources")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--agent-json", action="store_true", help="Read normalized hints from stdin")
+    group.add_argument("--no-memory", action="store_true", help="Ignore agent hints")
+    group.add_argument("--defaults-only", action="store_true", help="Use installed YAML only")
     args = parser.parse_args()
-    settings = preferences()
+    if args.deck and (args.explain or args.agent_json):
+        parser.error("Resolve presentation preferences before reviewing a deck")
+    try:
+        result = resolve_settings(preferences(),
+                                  memory_stream=sys.stdin.buffer if args.agent_json else None,
+                                  no_memory=args.no_memory, defaults_only=args.defaults_only)
+    except (ValueError, KeyError, OSError) as exc:
+        parser.error(f"Check preferences.yaml and ~/.ppt-master/preferences.json or agent hints: {exc}")
+    settings = result["settings"]
     if args.deck:
-        raise SystemExit(review(args.deck, settings["visual_review"] if args.render is None else args.render))
-    print(json.dumps(settings, ensure_ascii=False))
+        from console_encoding import configure_utf8_stdio
+        configure_utf8_stdio()
+        return review(args.deck, settings["visual_review"] if args.render is None else args.render)
+    # Configuration output belongs to the host, never to a project's transcript.
+    print(json.dumps(result if args.explain else settings))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

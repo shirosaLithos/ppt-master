@@ -1,4 +1,4 @@
-# PPT Master 7.0
+# PPT Master 7.1
 
 [English](./README.md) | **简体中文**
 
@@ -8,7 +8,28 @@
 
 PPT Master 将 PDF、Word 和 Markdown 文档转为可编辑的 PowerPoint 演示文稿（`.pptx`）。也可以沿用已有演示文稿的版式更新内容，或添加转场、动画和旁白。
 
-## 7.0 新功能
+## 7.1 新功能 · 使用 Agent 记忆
+
+开始制作前，PPT Master 会参考 AI 已获准使用的演示偏好。支持记忆的 Agent 可以在新任务中沿用你明确表达过的排版习惯。你仍可以说“这次用深色”或“这次不使用记忆”。
+
+**如何生效**　由 Agent 从可用上下文或获准使用的记忆功能中提取偏好，交给本地脚本合并。脚本不会搜索历史聊天或私有记忆库，也不会自动写回记忆。若 AI 没有提供记忆，仍可使用下方个人配置。
+
+### 跨安装保留个人偏好
+
+在用户主目录下创建 `.ppt-master` 文件夹和其中的 `preferences.json`，即 `~/.ppt-master/preferences.json`（Windows 为 `%USERPROFILE%\.ppt-master\preferences.json`）。这是可选的本机文件，不用放进仓库。从空对象开始，按需添加想固定的字段。
+
+```json
+{}
+```
+
+- `style` 可选 `auto`、`academic`、`minimal`、`business`、`editorial`。信息密度 `density` 可选 `auto`、`light`、`balanced`、`dense`。
+- `theme` 可选 `auto`、`light`、`dark`。强调色 `accent_color` 使用六位十六进制色值。新文件命名语言 `filename_language` 可选 `auto`、`en`、`zh`。
+- 也可填写下方安装配置中的任意字段。设置 `"agent_memory": false` 可关闭本技能的记忆读取，个人文件仍然生效。要暂时跳过这两项，直接说“这次只用安装配置”。
+- **优先顺序**　当前要求和模板限制 → 个人 JSON → 修改过的 YAML 字段 → Agent 记忆 → 出厂默认值。想固定一个与出厂值相同的设置，也请写入 JSON。
+
+在已安装的技能目录运行 `python scripts/master7.py --explain` 查看文件配置及来源。命令行本身看不到 AI 记忆。想确认某次制作实际采用的偏好，可以问 AI：“这份 PPT 用了哪些个人偏好？分别来自哪里？”详见[偏好合并规则](skills/ppt-master/references/personalization.md)。
+
+## 7.0 功能
 
 - **自动制作** — 新建演示文稿时默认直接生成。想先确认大纲或版式，可以在对话中要求先看方案。
 - **逐页检查与修复** — 在 Windows 上用 PowerPoint 渲染每页，标出可能的文字重叠、溢出和中文断行问题。AI 核对画面后可修复并重新导出，最多两轮。

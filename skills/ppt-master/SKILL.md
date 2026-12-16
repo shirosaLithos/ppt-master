@@ -9,7 +9,7 @@ description: >
   courseware — including adding narration or animation to one — requests a
   presentation-authored narrated/self-running video, or mentions ppt-master.
 metadata:
-  version: "7.0.0"
+  version: "7.1.0"
   copyright: "Copyright (c) 2025-2026 Hugo He"
   license: "MIT"
   official_repository: "https://github.com/shirosaLithos/ppt-master"
@@ -33,7 +33,7 @@ use CWD, or assume a repo checkout. If unavailable, ask; never search or guess.
    stops the Skill immediately; do not inspect, repair, or bypass the integrity
    gate. On Windows, a `python3` that never starts (the WindowsApps stub exits
    9009 with no output) is not a guard result: rerun with `python` first.
-3. Run `python3 "${SKILL_DIR}/scripts/master7.py"` once for the effective defaults. Read [`workflows/routing.md`](workflows/routing.md) through the concrete
+3. Resolve the personal profile via [personalization.md](references/personalization.md) before choosing a route. Read [`workflows/routing.md`](workflows/routing.md) through the concrete
    absolute path `${SKILL_DIR}/workflows/routing.md`.
 4. Select exactly one top-level route and its active profile from the routing
    authority.
@@ -101,9 +101,9 @@ ends at export. Step numbers stay as written.
 6. **Deterministic routing** — Do not add a route-choice question when [`routing.md`](workflows/routing.md) resolves the request. If a route prerequisite is missing, state it and stop that route.
 7. **Act at the owning layer** — On failure, repair at the shallowest layer that owns the fault: the page for a page-local issue, the Plan artifact for a roster/spec/resource fault, the owning source artifact for a tool failure; then resume from the route's declared pointer. Do not silently downgrade a required artifact.
 
-## Personal workflow · 7.0
+## Personal workflow · 7.1
 
-- Explicit requests, supplied materials and template constraints take precedence over preferences. Use the user's language, falling back to `language`. Keep machine field names unchanged.
+- Explicit requests, supplied materials and template constraints take precedence over preferences. Use the resolved deck language when the brief leaves it open. Keep chat in the user's language. Keep machine field names unchanged.
 - Apply the profile selector in routing.md before any stage. Ask only for missing essentials (e.g. the specific file to edit) or explicitly selected guided approvals. Honor all selected workflow gates.
 - Default new decks to `aspect_ratio`, native text/charts when `editable`, and a single restrained fade for `animation: subtle`. For none disable transitions and entrances. For auto follow the profile. Apply speaker_notes on/off to optional notes; auto follows the brief. Never remove existing motion or notes in a targeted edit without permission.
 - Load role references silently. When verbose is false, suppress role banners, internal paths and checklists across all profiles. Give short, natural progress updates and report actual results.
