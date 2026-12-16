@@ -1,5 +1,7 @@
 # PPT Master
 
+[English](./README.md) | **简体中文**
+
 ## 用途
 
 PPT Master 将 PDF、Word 和 Markdown 文档转为可编辑的 PowerPoint 演示文稿（`.pptx`）。也可以沿用已有演示文稿的版式更新内容，或添加转场、动画和旁白。
